@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành Trình Kho Báu Đức Tin (Bài 01 – Bài 10)</title>
+  <style>
+    :root {
+      --sky-top: #cfefff;
+      --sky-bot: #fff8e7;
+      --card: #ffffff;
+      --ink: #2c3545;
+      --muted: #64748b;
+      --blue: #2f80ed;
+      --blue-dark: #1d5bb5;
+      --yellow: #ffca28;
+      --yellow-dark: #d99b00;
+      --green: #27ae60;
+      --green-dark: #1b7f45;
+      --green-soft: #e6f9ee;
+      --coral: #ff6b6b;
+      --coral-dark: #c94444;
+      --coral-soft: #ffeaea;
+      --purple: #7c5dfa;
+      --purple-dark: #5738c9;
+      --cream: #fff6dc;
+      --border: #e3ecf7;
+      --shadow: 0 10px 26px rgba(47, 94, 158, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, #eef9ff 45%, var(--sky-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 36px;
+      overflow-x: hidden;
+    }
+
+    /* Clouds decoration */
+    .cloud {
+      position: fixed;
+      font-size: 3.2rem;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+    .cloud.c1 { top: 18px; left: 4%; }
+    .cloud.c2 { top: 68px; right: 5%; font-size: 2.6rem; }
+    .cloud.c3 { bottom: 26px; left: 2%; font-size: 2.8rem; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Hero header */
+    .hero {
+      background: linear-gradient(135deg, #2f80ed 0%, #56ccf2 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 0 rgba(29, 91, 181, 0.25), var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sound-btn {
+      background: #fff;
+      color: var(--blue-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+    }
+    .sound-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12); }
+
+    /* Companion guide bubble */
+    .guide-bar {
+      background: var(--card);
+      border: 3px solid #ffe49c;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 14px rgba(217, 155, 0, 0.12);
+    }
+
+    .guide-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .guide-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #5c4300;
+    }
+
+    .guide-text span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9b7300;
+      margin-bottom: 1px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f9fcff;
+      outline: none;
+    }
+
+    select:focus { border-color: var(--blue); }
+
+    /* Chunky playful buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18) !important;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #4f3900;
+      box-shadow: 0 4px 0 var(--yellow-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--purple-dark);
+    }
+
+    .btn-soft {
+      background: #f0f5fc;
+      color: var(--blue-dark);
+      box-shadow: 0 4px 0 #d5e2f5;
+    }
+
+    /* Mode Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--muted);
+      box-shadow: 0 4px 0 #dbe5f2;
+      transition: all 0.12s ease;
+    }
+
+    .tab .tab-ico {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 2px;
+    }
+
+    .tab.active {
+      background: linear-gradient(180deg, #ffde59 0%, #ffc107 100%);
+      border-color: #e0a800;
+      color: #4f3900;
+      box-shadow: 0 4px 0 #c99200;
+      transform: translateY(-2px);
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-height: 340px;
+      position: relative;
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #e8f2ff;
+      color: var(--blue-dark);
+    }
+
+    .badge-word {
+      background: var(--cream);
+      color: #9b6b00;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: #e9f1fb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 2px solid #d7e4f5;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #27ae60);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Flashcard (Scroll) */
+    .fc-wrap {
+      perspective: 1000px;
+      max-width: 680px;
+      margin: 10px auto 18px;
+    }
+
+    .fc {
+      width: 100%;
+      min-height: 245px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(.25, .8, .25, 1);
+      cursor: pointer;
+    }
+
+    .fc.flipped { transform: rotateY(180deg); }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 3px solid #cfe2ff;
+      background: linear-gradient(180deg, #f8fcff 0%, #edf6ff 100%);
+      box-shadow: 0 6px 0 #d4e6fa;
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: #ffe08a;
+      background: linear-gradient(180deg, #fffdf4 0%, #fff4d1 100%);
+      box-shadow: 0 6px 0 #f0d78c;
+    }
+
+    .fc-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .fc-back .fc-tag { color: #a86c00; }
+
+    .fc-main {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink);
+      max-width: 560px;
+    }
+
+    .fc-tip {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #6b5300;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .fc-hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Quiz */
+    .q-box {
+      background: #f4f9ff;
+      border: 2.5px dashed #bfd8f8;
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .opt-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #dce6f3;
+      transition: all 0.12s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: #f2f8ff;
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #145c32;
+      box-shadow: 0 4px 0 #9cdcb6;
+    }
+
+    .opt-btn.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: #8f2222;
+      box-shadow: 0 4px 0 #f2b5b5;
+    }
+
+    /* Feedback */
+    .fb {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: none;
+    }
+    .fb.show { display: block; animation: pop 0.25s ease; }
+    .fb.ok { background: var(--green-soft); color: #145c32; border: 2px solid #9be0b7; }
+    .fb.err { background: var(--coral-soft); color: #8f2222; border: 2px solid #f4b3b3; }
+
+    @keyframes pop {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Cloze */
+    .chest-header {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 6px;
+    }
+
+    .cloze-box {
+      background: #fffaf0;
+      border: 3px solid #ffe08a;
+      border-radius: 20px;
+      padding: 18px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.9;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .slot {
+      display: inline-block;
+      min-width: 112px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+      border: 2.5px dashed var(--purple);
+      background: #f1ecff;
+      color: var(--purple-dark);
+      font-weight: 800;
+    }
+
+    .slot.ok {
+      border-style: solid;
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #145c32;
+    }
+
+    .slot.err {
+      border-style: solid;
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: #8f2222;
+    }
+
+    .bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2.5px solid #c9d8f8;
+      background: #fff;
+      color: var(--blue-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #d5e2f5;
+      transition: transform 0.08s ease;
+    }
+    .chip:hover:not(:disabled) { background: #eff6ff; }
+    .chip:active:not(:disabled) { transform: translateY(2px); }
+
+    /* Matching */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .match-grid { grid-template-columns: 1fr; }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .match-col h3 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .m-card {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #dce6f3;
+      transition: all 0.12s ease;
+    }
+
+    .m-card.selected {
+      background: #e9f2ff;
+      border-color: var(--blue);
+      box-shadow: 0 4px 0 #9ec2f5;
+      transform: scale(1.01);
+    }
+
+    .m-card.matched {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #145c32;
+      box-shadow: 0 2px 0 #9be0b7;
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .m-card.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    /* Celebration */
+    .done-box {
+      text-align: center;
+      padding: 26px 16px;
+    }
+    .done-box .big-ico { font-size: 3.4rem; margin-bottom: 6px; }
+    .done-box h2 { font-size: 1.5rem; color: var(--blue-dark); margin-bottom: 6px; }
+    .done-box p { color: var(--muted); font-weight: 700; margin-bottom: 16px; }
+    .confetti {
+      position: fixed;
+      top: -12px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall 1.8s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud c1">☁️</div>
+  <div class="cloud c2">☁️</div>
+  <div class="cloud c3">⛅</div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="hero-avatar" id="rankAvatar">🐣</div>
+        <div>
+          <h1>Kho Báu Đức Tin</h1>
+          <p>Hành trình Hiệp Sĩ Nhỏ • Bài 01 – Bài 10</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="pill" id="rankBadge">Tân Binh Nhỏ</div>
+        <div class="pill">⭐ <span id="starCount">0</span> sao</div>
+        <button class="sound-btn" id="soundToggle" type="button">🔊 Âm thanh</button>
+      </div>
+    </header>
+
+    <div class="guide-bar">
+      <div class="guide-icon">🐑</div>
+      <div class="guide-text">
+        <span>Cừu Nhỏ Bông nhắn bạn:</span>
+        <div id="guideMsg">Chào bạn nhỏ! Chọn một trạm bài học rồi cùng tớ đi tìm kho báu Lời Chúa nhé!</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="lessonSelect">🗺️ Chọn Trạm Phiêu Lưu (Bài học)</label>
+        <select id="lessonSelect">
+          <option value="all">🌟 Tất cả 10 trạm (Bài 01 – Bài 10)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="typeSelect">🎒 Chọn Túi Bí Kíp</label>
+        <select id="typeSelect">
+          <option value="all">Cả Lời Chúa &amp; Bài học</option>
+          <option value="word">📜 Chỉ Lời Chúa</option>
+          <option value="lesson">💡 Chỉ Bài học</option>
+        </select>
+      </div>
+      <button class="btn btn-purple" id="btnShuffle" type="button">🎲 Xáo trộn</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="flashcard" type="button">
+        <span class="tab-ico">📜</span>Cuộn giấy bí mật
+      </button>
+      <button class="tab" data-mode="quiz" type="button">
+        <span class="tab-ico">⚔️</span>Thử thách hiệp sĩ
+      </button>
+      <button class="tab" data-mode="cloze" type="button">
+        <span class="tab-ico">🧰</span>Mở rương từ khóa
+      </button>
+      <button class="tab" data-mode="match" type="button">
+        <span class="tab-ico">🌈</span>Cầu vồng kết nối
+      </button>
+    </div>
+
+    <main class="panel" id="gamePanel"></main>
+  </div>
+
+  <script>
+    const LESSONS = [
+      { id: 1, title: "Trạm 01: Chúa cho chúng ta nhận biết Ngài" },
+      { id: 2, title: "Trạm 02: Chúa tỏ mình (Mạc khải)" },
+      { id: 3, title: "Trạm 03: Cách truyền lại Lời Chúa" },
+      { id: 4, title: "Trạm 04: Cuốn sách kỳ diệu (Thánh Kinh)" },
+      { id: 5, title: "Trạm 05: Chúng ta đáp lời Chúa bằng Đức Tin" },
+      { id: 6, title: "Trạm 06: Chỉ có một Thiên Chúa duy nhất" },
+      { id: 7, title: "Trạm 07: Thiên Chúa là Cha, Con và Thánh Thần" },
+      { id: 8, title: "Trạm 08: Chúa dựng nên và chăm sóc muôn loài" },
+      { id: 9, title: "Trạm 09: Chúa dựng nên con người yêu thương" },
+      { id: 10, title: "Trạm 10: Con Thiên Chúa xuống làm người" }
+    ];
+
+    // Cách truyền tải thân thiện, ngắn gọn, dễ nhớ cho thiếu nhi
+    const ITEMS = [
+      // BÀI 01
+      {
+        lesson: 1, type: "word", ref: "Rm 1,19",
+        prompt: "Lời Chúa Rm 1,19 bật mí điều gì?",
+        answer: "Mọi điều chúng ta có thể biết về Chúa đều hiện ra rõ ràng, vì chính Chúa đã cho chúng ta thấy!",
+        blank: "thấy", distractors: ["trốn", "quên", "ngủ"],
+        tip: "Nhìn bầu trời, cây xanh đẹp đẽ là nhớ ngay đến Chúa!"
+      },
+      {
+        lesson: 1, type: "lesson",
+        prompt: "Chúa dựng nên bạn và tớ để làm gì nhỉ?",
+        answer: "Để chúng ta được sống thật hạnh phúc ở bên Chúa.",
+        blank: "hạnh phúc", distractors: ["buồn bã", "cô đơn", "sợ hãi"],
+        tip: "Chúa thương mình như người Cha tốt lành nhất!"
+      },
+      {
+        lesson: 1, type: "lesson",
+        prompt: "Nhìn đâu để nhận ra Chúa mỗi ngày?",
+        answer: "Nhìn vẻ đẹp kỳ diệu của vũ trụ và nghe tiếng lương tâm trong lòng mình.",
+        blank: "lương tâm", distractors: ["tivi", "trò chơi", "bão tố"],
+        tip: "Tiếng nhỏ nhẹ nhắc mình làm việc tốt chính là lương tâm đó!"
+      },
+      {
+        lesson: 1, type: "lesson",
+        prompt: "Mình có tự đoán hết được bí mật của Chúa không?",
+        answer: "Không đâu! Mình phải nhờ Chúa tự tỏ ra (gọi là mạc khải).",
+        blank: "mạc khải", distractors: ["đoán mò", "may rủi", "chơi trốn tìm"],
+        tip: "Giống như Chúa tự mở cửa cho mình bước vào làm quen!"
+      },
+
+      // BÀI 02
+      {
+        lesson: 2, type: "word", ref: "Dt 1,1-2",
+        prompt: "Lời Chúa Dt 1,1-2 kể Chúa nói chuyện với loài người qua ai?",
+        answer: "Ngày xưa Chúa dạy qua các ngôn sứ, còn bây giờ Chúa dạy trực tiếp qua Con của Ngài là Chúa Giêsu!",
+        blank: "Chúa Giêsu", distractors: ["nhà vua", "siêu nhân", "chú chim"],
+        tip: "Chúa Giêsu là món quà lớn nhất Chúa Cha gửi xuống!"
+      },
+      {
+        lesson: 2, type: "lesson",
+        prompt: "“Mạc khải” nói đơn giản nghĩa là gì?",
+        answer: "Là Chúa chủ động làm quen và kể cho chúng ta biết Chúa yêu thương chúng ta thế nào.",
+        blank: "yêu thương", distractors: ["nổi giận", "bỏ rơi", "giấu kín"],
+        tip: "Mạc khải = Mở màn bí mật tình yêu của Chúa!"
+      },
+      {
+        lesson: 2, type: "lesson",
+        prompt: "Chúa tỏ mình qua những ai từ xưa đến nay?",
+        answer: "Qua Tổ tông, các Tổ phụ, các Ngôn sứ, và trọn vẹn nhất nơi Chúa Giêsu Kitô.",
+        blank: "Chúa Giêsu Kitô", distractors: ["người máy", "pháp sư", "nhà thám hiểm"],
+        tip: "Chúa Giêsu là chặng đỉnh cao của cả hành trình!"
+      },
+      {
+        lesson: 2, type: "lesson",
+        prompt: "Vì sao Chúa Giêsu cho ta biết về Chúa Cha rõ nhất?",
+        answer: "Vì Ngài chính là Con Thiên Chúa làm người và là Lời hoàn hảo của Chúa Cha.",
+        blank: "hoàn hảo", distractors: ["nhỏ xíu", "tạm thời", "lạ lùng"],
+        tip: "Muốn hiểu Chúa Cha ra sao, cứ nhìn Chúa Giêsu!"
+      },
+
+      // BÀI 03
+      {
+        lesson: 3, type: "word", ref: "2Pr 1,21",
+        prompt: "Lời Chúa 2Pr 1,21 nói ai đã thúc đẩy các ngôn sứ nói Lời Chúa?",
+        answer: "Chính Chúa Thánh Thần đã soi sáng và thúc đẩy họ nói theo lệnh Chúa.",
+        blank: "Chúa Thánh Thần", distractors: ["gió mùa", "giấc mơ", "ý riêng"],
+        tip: "Các ngôn sứ nói không phải do tự nghĩ ra đâu nhé!"
+      },
+      {
+        lesson: 3, type: "lesson",
+        prompt: "Lời Chúa được truyền lại từ đời này sang đời khác bằng cách nào?",
+        answer: "Qua các Tông đồ rồi đến các Giám mục kế nhiệm (gọi là truyền thống Tông đồ).",
+        blank: "truyền thống Tông đồ", distractors: ["tin đồn", "tờ rơi", "chuyện kể chơi"],
+        tip: "Giống như cuộc chạy tiếp sức giữ ngọn lửa đức tin luôn cháy!"
+      },
+      {
+        lesson: 3, type: "lesson",
+        prompt: "Kho báu đức tin của Hội Thánh được cất giữ trong 2 hình thức nào?",
+        answer: "Một là Thánh Truyền (truyền dạy sống động), hai là Thánh Kinh (ghi thành sách).",
+        blank: "Thánh Truyền", distractors: ["Sách truyện", "Nhật ký", "Bảng điểm"],
+        tip: "Nhớ cặp đôi siêu ăn ý: Thánh Kinh + Thánh Truyền!"
+      },
+
+      // BÀI 04
+      {
+        lesson: 4, type: "word", ref: "2Tm 3,16",
+        prompt: "Lời Chúa 2Tm 3,16 khen Sách Thánh có ích gì?",
+        answer: "Sách Thánh do Chúa linh hứng, giúp dạy dỗ, sửa sai và tập cho ta sống ngay thẳng tốt lành.",
+        blank: "linh hứng", distractors: ["tưởng tượng", "sao chép", "ngẫu nhiên"],
+        tip: "Kinh Thánh giống như chiếc la bàn chỉ đường làm người tốt!"
+      },
+      {
+        lesson: 4, type: "lesson",
+        prompt: "Bộ sách Thánh Kinh có mấy phần, bao nhiêu cuốn?",
+        answer: "Có 2 phần: Cựu ước gồm 46 cuốn, và Tân ước gồm 27 cuốn.",
+        blank: "46 cuốn", distractors: ["10 cuốn", "20 cuốn", "100 cuốn"],
+        tip: "Cộng lại 46 + 27 = 73 cuốn sách quý giá!"
+      },
+      {
+        lesson: 4, type: "lesson",
+        prompt: "Nhân vật trung tâm của cả cuốn Thánh Kinh là ai?",
+        answer: "Là Chúa Giêsu Kitô! Mọi câu chuyện đều hướng về Ngài.",
+        blank: "Chúa Giêsu Kitô", distractors: ["Vua Pharaô", "Chú cừu", "Ngư phủ"],
+        tip: "Chúa Giêsu là trái tim của cả bộ Kinh Thánh!"
+      },
+      {
+        lesson: 4, type: "lesson",
+        prompt: "Để hiểu đúng Thánh Kinh, chúng ta cần nhờ ai giúp?",
+        answer: "Nhờ Chúa Thánh Thần soi sáng và Hội Thánh (huấn quyền) hướng dẫn.",
+        blank: "Hội Thánh", distractors: ["bạn đoán mò", "chú hàng xóm", "mạng xã hội"],
+        tip: "Đọc cùng Hội Thánh thì không bao giờ lạc đường!"
+      },
+
+      // BÀI 05
+      {
+        lesson: 5, type: "word", ref: "Dt 11,1",
+        prompt: "Lời Chúa Dt 11,1 giải thích “đức tin” giống như điều gì?",
+        answer: "Là chắc chắn vào điều mình hy vọng, và tin tưởng vào điều mắt mình chưa thấy.",
+        blank: "chưa thấy", distractors: ["thấy ngay", "bỏ qua", "sợ hãi"],
+        tip: "Như gió mình không thấy nhưng vẫn cảm nhận được vậy đó!"
+      },
+      {
+        lesson: 5, type: "lesson",
+        prompt: "Mình đáp lại lời mời gọi của Chúa bằng cách nào?",
+        answer: "Bằng sự vâng phục đức tin: tin tưởng và sẵn sàng làm theo Chúa.",
+        blank: "vâng phục", distractors: ["từ chối", "lờ đi", "nghi ngờ"],
+        tip: "Đức tin = Nghe lời Chúa và nắm tay Chúa đi!"
+      },
+      {
+        lesson: 5, type: "lesson",
+        prompt: "Hai tấm gương tin Chúa tuyệt vời nhất trong bài là ai?",
+        answer: "Cụ Abraham và Mẹ Maria!",
+        blank: "Mẹ Maria", distractors: ["Ông Gôliát", "Vua Hêrôđê", "Phú hộ"],
+        tip: "Mẹ Maria đã nói tiếng “Xin Vâng” thật dũng cảm!"
+      },
+      {
+        lesson: 5, type: "lesson",
+        prompt: "Hội Thánh gom gọn những điều mình tin vào bài kinh nào?",
+        answer: "Vào kinh Tin Kính đó bạn ơi!",
+        blank: "Tin Kính", distractors: ["Ăn Cơm", "Cám Ơn", "Đi Ngủ"],
+        tip: "Kinh Tin Kính giống như tấm bản đồ đức tin của mình!"
+      },
+
+      // BÀI 06
+      {
+        lesson: 6, type: "word", ref: "Đnl 6,4-5",
+        prompt: "Lời Chúa Đnl 6,4-5 dặn mình yêu mến Chúa ra sao?",
+        answer: "Chỉ có một Chúa duy nhất thôi, hãy yêu mến Chúa hết lòng, hết dạ và hết sức mình!",
+        blank: "hết lòng", distractors: ["nửa vời", "khi rảnh", "sợ sệt"],
+        tip: "Dành trọn vị trí số 1 trong trái tim cho Chúa!"
+      },
+      {
+        lesson: 6, type: "lesson",
+        prompt: "“Thiên Chúa Hằng Hữu” nghĩa là gì nhỉ?",
+        answer: "Chúa tự mình có sẵn, không ai tạo ra Chúa, không có bắt đầu cũng chẳng có kết thúc.",
+        blank: "tự mình", distractors: ["nhờ phép thuật", "từ đồ chơi", "từ hành tinh khác"],
+        tip: "Chúa luôn ở đó từ mãi mãi đến mãi mãi!"
+      },
+      {
+        lesson: 6, type: "lesson",
+        prompt: "Ba chữ tuyệt đẹp nói về bản tính của Chúa là gì?",
+        answer: "Chúa là Đấng Thánh, là Chân lý (sự thật) và là Tình yêu!",
+        blank: "Tình yêu", distractors: ["Cơn giận", "Sự im lặng", "Nỗi buồn"],
+        tip: "Trái tim Chúa luôn ấm áp và chân thật!"
+      },
+      {
+        lesson: 6, type: "lesson",
+        prompt: "Tin một Chúa duy nhất thì mình cư xử với mọi người sao cho đúng?",
+        answer: "Tôn trọng phẩm giá mọi người và biết giữ gìn, dùng đồ vật xung quanh đúng cách.",
+        blank: "phẩm giá", distractors: ["quần áo đẹp", "ví tiền", "địa vị"],
+        tip: "Ai cũng là người Chúa thương nên ai cũng đáng quý!"
+      },
+
+      // BÀI 07
+      {
+        lesson: 7, type: "word", ref: "2Cr 13,13",
+        prompt: "Lời Chúa 2Cr 13,13 chúc chúng ta 3 món quà nào từ Ba Ngôi?",
+        answer: "Ân sủng Chúa Giêsu, tình thương Chúa Cha và ơn hiệp thông của Chúa Thánh Thần.",
+        blank: "hiệp thông", distractors: ["cãi nhau", "tách rời", "quên lãng"],
+        tip: "Hiệp thông = Gắn bó yêu thương như một gia đình!"
+      },
+      {
+        lesson: 7, type: "lesson",
+        prompt: "Bí mật (mầu nhiệm) lớn nhất của đạo mình là gì?",
+        answer: "Là mầu nhiệm Một Chúa Ba Ngôi: Chúa Cha, Chúa Con và Chúa Thánh Thần.",
+        blank: "Ba Ngôi", distractors: ["Mùa Xuân", "Bốn Mùa", "Ngôi Sao"],
+        tip: "Mỗi lần làm Dấu Thánh Giá là mình nhớ tới Ba Ngôi!"
+      },
+      {
+        lesson: 7, type: "lesson",
+        prompt: "Mỗi Ngôi làm công việc nổi bật nào giúp chúng ta?",
+        answer: "Chúa Cha tạo dựng, Chúa Con cứu chuộc, còn Chúa Thánh Thần thánh hóa mình.",
+        blank: "thánh hóa", distractors: ["làm buồn", "trách mắng", "đánh giá"],
+        tip: "Cha dựng nên – Con cứu mình – Thánh Thần làm mình nên tốt!"
+      },
+      {
+        lesson: 7, type: "lesson",
+        prompt: "Biết Chúa Ba Ngôi thì mình cần sống với gia đình, bạn bè thế nào?",
+        answer: "Sống yêu thương, đoàn kết để gia đình và Hội Thánh thành cộng đoàn hiệp thông.",
+        blank: "đoàn kết", distractors: ["ích kỷ", "ganh tị", "xa lánh"],
+        tip: "Ba Ngôi luôn yêu thương nhau, mình cũng học theo nhé!"
+      },
+
+      // BÀI 08
+      {
+        lesson: 8, type: "word", ref: "2Mcb 7,23a",
+        prompt: "Lời Chúa 2Mcb 7,23a gọi Chúa là ai?",
+        answer: "Chính Đấng Tạo Hóa đã nắn đúc loài người và sáng tạo nên mọi thứ trên đời!",
+        blank: "Tạo Hóa", distractors: ["Lái tàu", "Họa sĩ giấy", "Thợ rèn"],
+        tip: "Cả vũ trụ bao la đều là tác phẩm của Chúa!"
+      },
+      {
+        lesson: 8, type: "lesson",
+        prompt: "Chúa “quan phòng” nghĩa là Chúa đang làm gì cho muôn loài?",
+        answer: "Chúa vẫn luôn chăm sóc và dẫn dắt mọi vật lớn lên tốt đẹp theo ý Ngài.",
+        blank: "chăm sóc", distractors: ["bỏ mặc", "quên béng", "ngủ quên"],
+        tip: "Chúa lo cho cả bông hoa nhỏ, huống chi là chúng mình!"
+      },
+      {
+        lesson: 8, type: "lesson",
+        prompt: "Vì sao thế giới có điều xấu và nỗi buồn?",
+        answer: "Không phải Chúa tạo điều xấu đâu! Do con người dùng sai tự do, nhưng Chúa vẫn có thể biến điều xấu thành điều tốt.",
+        blank: "tự do", distractors: ["xui xẻo", "ông trời giận", "bầu trời"],
+        tip: "Chúa tặng tự do để mình chọn điều tốt và yêu thương!"
+      },
+      {
+        lesson: 8, type: "lesson",
+        prompt: "Điều gì giúp ta hiểu rõ hơn về đau khổ và điều xấu?",
+        answer: "Chính cuộc khổ nạn và phục sinh của Chúa Giêsu!",
+        blank: "phục sinh", distractors: ["bão cát", "trò chơi", "bài hát"],
+        tip: "Sau đêm tối đau khổ luôn là ánh sáng Phục Sinh!"
+      },
+
+      // BÀI 09
+      {
+        lesson: 9, type: "word", ref: "St 1,27",
+        prompt: "Lời Chúa St 1,27 nói Chúa dựng nên con người giống ai?",
+        answer: "Chúa dựng nên con người theo hình ảnh của chính Chúa, có nam có nữ.",
+        blank: "hình ảnh", distractors: ["bóng mây", "đồ vật", "tượng gỗ"],
+        tip: "Chúng mình đặc biệt lắm vì mang hình ảnh Chúa đó!"
+      },
+      {
+        lesson: 9, type: "lesson",
+        prompt: "Vì sao Chúa dựng nên có nam và có nữ?",
+        answer: "Để cả hai ngang hàng, giúp đỡ bổ sung cho nhau và cùng Chúa tạo thêm sự sống.",
+        blank: "bổ sung", distractors: ["cãi cọ", "ganh đua", "chia cách"],
+        tip: "Nam và nữ đều quý giá như nhau trước mặt Chúa!"
+      },
+      {
+        lesson: 9, type: "lesson",
+        prompt: "Chuyện gì buồn đã xảy ra với Tổ tông loài người?",
+        answer: "Tổ tông nghe ma quỷ rủ rê, không tin và không vâng lời Chúa nên phạm tội tổ tông.",
+        blank: "tội tổ tông", distractors: ["quên bài", "đi học trễ", "làm rơi bánh"],
+        tip: "Từ đó loài người bị mất đi niềm vui trọn vẹn ban đầu."
+      },
+      {
+        lesson: 9, type: "lesson",
+        prompt: "Khi Tổ tông phạm tội, Chúa có bỏ rơi chúng ta không?",
+        answer: "Không hề! Chúa thương và hứa gửi Đấng Cứu Thế xuống để cứu chúng ta.",
+        blank: "Đấng Cứu Thế", distractors: ["cơn mưa lớn", "sự im lặng", "cánh cửa khóa"],
+        tip: "Chúa không bao giờ thôi thương các con của Ngài!"
+      },
+
+      // BÀI 10
+      {
+        lesson: 10, type: "word", ref: "Mt 16,15-16",
+        prompt: "Trong Lời Chúa Mt 16,15-16, ông Phêrô trả lời Chúa Giêsu là ai?",
+        answer: "“Thầy là Đấng Kitô, Con Thiên Chúa hằng sống!”",
+        blank: "hằng sống", distractors: ["đi xa", "người lạ", "thợ mộc"],
+        tip: "Lời tuyên xưng siêu dũng cảm và chuẩn xác của ông Phêrô!"
+      },
+      {
+        lesson: 10, type: "lesson",
+        prompt: "Tên thánh “Giêsu” có nghĩa là gì?",
+        answer: "Có nghĩa là “Thiên Chúa cứu độ”!",
+        blank: "cứu độ", distractors: ["trách phạt", "ra lệnh", "bắt lỗi"],
+        tip: "Mỗi lần gọi tên Giêsu là nhớ Chúa đến để cứu mình!"
+      },
+      {
+        lesson: 10, type: "lesson",
+        prompt: "Vì sao Chúa Giêsu được gọi là “Đức Kitô”?",
+        answer: "Vì Ngài được Chúa xức dầu Thánh Thần để đi cứu độ cả loài người.",
+        blank: "xức dầu", distractors: ["đội mũ", "viết thư", "vẽ tranh"],
+        tip: "Đức Kitô = Đấng được Chúa chọn đặc biệt!"
+      },
+      {
+        lesson: 10, type: "lesson",
+        prompt: "Vì sao chúng ta gọi Chúa Giêsu là “Chúa”?",
+        answer: "Vì Ngài có quyền mạnh nhất trên thiên nhiên, ma quỷ, tội lỗi và cái chết — nhất là khi Ngài sống lại!",
+        blank: "mạnh nhất", distractors: ["yếu ớt", "bình thường", "nhỏ bé"],
+        tip: "Chúa Giêsu chiến thắng tất cả để bảo vệ chúng mình!"
+      }
+    ];
+
+    // State
+    let currentMode = "flashcard";
+    let filtered = [];
+    let stars = 0;
+    let soundOn = true;
+
+    let fcIndex = 0;
+    let fcDone = new Set();
+
+    let qIndex = 0, qOk = 0, qStreak = 0;
+    let cIndex = 0, cOk = 0;
+
+    let matchItems = [], mLeftSel = null, mRightSel = null, mDone = 0, mMoves = 0;
+
+    const lessonSelect = document.getElementById("lessonSelect");
+    const typeSelect = document.getElementById("typeSelect");
+    const gamePanel = document.getElementById("gamePanel");
+    const starCount = document.getElementById("starCount");
+    const rankBadge = document.getElementById("rankBadge");
+    const rankAvatar = document.getElementById("rankAvatar");
+    const guideMsg = document.getElementById("guideMsg");
+    const soundToggle = document.getElementById("soundToggle");
+
+    // Web Audio gentle sounds
+    let audioCtx = null;
+    function beep(freq, dur = 0.12, type = "sine") {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function sfxOk() { beep(587, 0.1); setTimeout(() => beep(880, 0.16), 90); }
+    function sfxErr() { beep(240, 0.16, "triangle"); }
+    function sfxFlip() { beep(440, 0.06); }
+
+    soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "🔊 Âm thanh" : "🔇 Đã tắt";
+    });
+
+    function celebrate() {
+      const icons = ["⭐", "🎉", "✨", "💛", "🌈"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 96 + "vw";
+        el.style.animationDuration = (1.3 + Math.random() * 0.9) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    function addStars(n) {
+      stars += n;
+      starCount.textContent = stars;
+      if (stars >= 120) {
+        rankBadge.textContent = "Hiệp Sĩ Ánh Sáng";
+        rankAvatar.textContent = "👑";
+      } else if (stars >= 65) {
+        rankBadge.textContent = "Sứ Giả Vui Vẻ";
+        rankAvatar.textContent = "🦁";
+      } else if (stars >= 25) {
+        rankBadge.textContent = "Nhà Thám Hiểm";
+        rankAvatar.textContent = "🦊";
+      } else {
+        rankBadge.textContent = "Tân Binh Nhỏ";
+        rankAvatar.textContent = "🐣";
+      }
+    }
+
+    function say(text) {
+      guideMsg.textContent = text;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    LESSONS.forEach(l => {
+      const opt = document.createElement("option");
+      opt.value = String(l.id);
+      opt.textContent = l.title;
+      lessonSelect.appendChild(opt);
+    });
+
+    function badgeHtml(item) {
+      const l = `Trạm ${String(item.lesson).padStart(2, "0")}`;
+      const t = item.type === "word" ? `📜 Lời Chúa${item.ref ? " (" + item.ref + ")" : ""}` : "💡 Bài học";
+      const cls = item.type === "word" ? "badge badge-word" : "badge";
+      return `<span class="badge">${l}</span> <span class="${cls}">${t}</span>`;
+    }
+
+    function applyFilter(doShuffle = true) {
+      const lv = lessonSelect.value;
+      const tv = typeSelect.value;
+      const list = ITEMS.filter(it => (lv === "all" || it.lesson === Number(lv)) && (tv === "all" || it.type === tv));
+      filtered = doShuffle ? shuffle(list) : list;
+      fcIndex = 0; fcDone.clear();
+      qIndex = 0; qOk = 0; qStreak = 0;
+      cIndex = 0; cOk = 0;
+      setupMatch();
+      say(lv === "all"
+        ? `Wow! Mình có ${filtered.length} bí kíp từ 10 trạm. Sẵn sàng lên đường chưa nào!`
+        : `Chào mừng đến Trạm ${lv.padStart(2, "0")}! Có ${filtered.length} bí kíp đang chờ bạn khám phá!`);
+      render();
+    }
+
+    function render() {
+      if (!filtered.length) {
+        gamePanel.innerHTML = `<div class="done-box"><div class="big-ico">🤔</div><h2>Chưa có thẻ ở mục này</h2><p>Bạn hãy chọn lại trạm hoặc túi bí kíp khác nhé!</p></div>`;
+        return;
+      }
+      if (currentMode === "flashcard") renderFlashcard();
+      else if (currentMode === "quiz") renderQuiz();
+      else if (currentMode === "cloze") renderCloze();
+      else if (currentMode === "match") renderMatch();
+    }
+
+    // 1. CUỘN GIẤY BÍ MẬT (FLASHCARD)
+    function renderFlashcard() {
+      const it = filtered[fcIndex];
+      const pct = Math.round((fcDone.size / filtered.length) * 100);
+      gamePanel.innerHTML = `
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+        <div class="top-meta">
+          <div>${badgeHtml(it)}</div>
+          <div style="font-size:0.88rem; font-weight:800; color:var(--muted);">Thẻ ${fcIndex + 1}/${filtered.length} • Đã thuộc ${fcDone.size}</div>
+        </div>
+        <div class="fc-wrap">
+          <div class="fc" id="fcEl" role="button" tabindex="0">
+            <div class="fc-face">
+              <div class="fc-tag">❓ Tớ đố cậu nha</div>
+              <div class="fc-main">${esc(it.prompt)}</div>
+              <div class="fc-hint">Chạm vào thẻ để mở cuộn giấy bí mật! ✨</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-tag">🌟 Bí kíp siêu dễ nhớ</div>
+              <div class="fc-main">${esc(it.answer)}</div>
+              <div class="fc-tip">💡 Mẹo nhớ: ${esc(it.tip)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-soft" id="fcPrev">← Trước</button>
+          <button class="btn btn-coral" id="fcAgain">Ôn lại sau</button>
+          <button class="btn btn-green" id="fcKnow">Tớ nhớ rồi! ⭐</button>
+          <button class="btn btn-soft" id="fcNext">Sau →</button>
+        </div>
+      `;
+      const fcEl = document.getElementById("fcEl");
+      fcEl.addEventListener("click", () => { sfxFlip(); fcEl.classList.toggle("flipped"); });
+      document.getElementById("fcPrev").addEventListener("click", () => { fcIndex = (fcIndex - 1 + filtered.length) % filtered.length; renderFlashcard(); });
+      document.getElementById("fcNext").addEventListener("click", () => { fcIndex = (fcIndex + 1) % filtered.length; renderFlashcard(); });
+      document.getElementById("fcAgain").addEventListener("click", () => {
+        say("Không sao đâu, lặp lại một chút là nhớ như in liền à!");
+        fcDone.delete(it);
+        fcIndex = (fcIndex + 1) % filtered.length;
+        renderFlashcard();
+      });
+      document.getElementById("fcKnow").addEventListener("click", () => {
+        sfxOk();
+        if (!fcDone.has(it)) { fcDone.add(it); addStars(5); }
+        if (fcDone.size === filtered.length) {
+          celebrate();
+          say("Hoan hô! Bạn nhớ hết sạch thẻ trong trạm này rồi! Đỉnh quá!");
+        } else {
+          say("Tuyệt vời! Bạn nhận thêm +5 sao nhé!");
+        }
+        fcIndex = (fcIndex + 1) % filtered.length;
+        renderFlashcard();
+      });
+    }
+
+    // 2. THỬ THÁCH HIỆP SĨ (QUIZ)
+    function renderQuiz() {
+      if (qIndex >= filtered.length) {
+        celebrate();
+        say("Hiệp sĩ giỏi quá! Bạn vừa vượt qua hết các thử thách rồi!");
+        gamePanel.innerHTML = `
+          <div class="done-box">
+            <div class="big-ico">🏆</div>
+            <h2>Chiến thắng rồi!</h2>
+            <p>Bạn chọn đúng <strong>${qOk}/${filtered.length}</strong> câu hỏi.</p>
+            <button class="btn btn-blue" id="qReplay">Chơi lại thử thách mới</button>
+          </div>
+        `;
+        document.getElementById("qReplay").addEventListener("click", () => applyFilter(true));
+        return;
+      }
+
+      const it = filtered[qIndex];
+      const pool = ITEMS.filter(x => x.answer !== it.answer && x.type === it.type).map(x => x.answer);
+      const opts = shuffle([it.answer, ...shuffle(pool).slice(0, 3)]);
+
+      gamePanel.innerHTML = `
+        <div class="top-meta">
+          <div>${badgeHtml(it)}</div>
+          <div style="font-size:0.88rem; font-weight:800; color:var(--muted);">Câu ${qIndex + 1}/${filtered.length} • Chuỗi lửa 🔥 ${qStreak}</div>
+        </div>
+        <div class="q-box">${esc(it.prompt)}</div>
+        <div class="opt-grid" id="qOpts"></div>
+        <div class="fb" id="qFb"></div>
+        <div style="margin-top:14px; text-align:right;">
+          <button class="btn btn-yellow" id="qNext" style="display:none;">Đi tiếp nào →</button>
+        </div>
+      `;
+
+      const qOpts = document.getElementById("qOpts");
+      const qFb = document.getElementById("qFb");
+      const qNext = document.getElementById("qNext");
+
+      opts.forEach(txt => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.textContent = txt;
+        b.addEventListener("click", () => {
+          qOpts.querySelectorAll("button").forEach(btn => {
+            btn.disabled = true;
+            if (btn.textContent === it.answer) btn.classList.add("correct");
+          });
+          if (txt === it.answer) {
+            sfxOk();
+            qOk++; qStreak++; addStars(8);
+            qFb.className = "fb show ok";
+            qFb.textContent = `Chuẩn luôn! +8 sao ⭐ (${it.tip})`;
+            say(qStreak >= 3 ? "Oa! Chuỗi trả lời đúng liên tiếp rồi, siêu đỉnh!" : "Chính xác! Hiệp sĩ của chúng ta giỏi ghê!");
+          } else {
+            sfxErr();
+            b.classList.add("wrong");
+            qStreak = 0;
+            qFb.className = "fb show err";
+            qFb.textContent = `Suýt đúng rồi! Nhớ mẹo này nhé: ${it.tip}`;
+            say("Hụt một xíu thôi, đọc đáp án xanh để lần sau ghi điểm nhé!");
+          }
+          qNext.style.display = "inline-flex";
+        });
+        qOpts.appendChild(b);
+      });
+      qNext.addEventListener("click", () => { qIndex++; renderQuiz(); });
+    }
+
+    // 3. MỞ RƯƠNG TỪ KHÓA (CLOZE)
+    function renderCloze() {
+      if (cIndex >= filtered.length) {
+        celebrate();
+        say("Mở hết rương kho báu rồi! Bạn nhớ từ khóa chắc lắm luôn!");
+        gamePanel.innerHTML = `
+          <div class="done-box">
+            <div class="big-ico">💎</div>
+            <h2>Tất cả rương đã mở!</h2>
+            <p>Bạn tìm đúng từ khóa ngay lần đầu: <strong>${cOk}/${filtered.length}</strong> rương.</p>
+            <button class="btn btn-purple" id="cReplay">Chơi lại lượt mới</button>
+          </div>
+        `;
+        document.getElementById("cReplay").addEventListener("click", () => applyFilter(true));
+        return;
+      }
+
+      const it = filtered[cIndex];
+      const safeAns = esc(it.answer);
+      const safeBlank = esc(it.blank);
+      const replaced = safeAns.replace(
+        new RegExp(safeBlank.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+        `<span class="slot" id="cSlot">? ? ?</span>`
+      );
+      const chips = shuffle([it.blank, ...it.distractors]);
+
+      gamePanel.innerHTML = `
+        <div class="top-meta">
+          <div>${badgeHtml(it)}</div>
+          <div style="font-size:0.88rem; font-weight:800; color:var(--muted);">Rương ${cIndex + 1}/${filtered.length}</div>
+        </div>
+        <div class="chest-header" id="chestIco">🧰</div>
+        <div style="text-align:center; font-size:0.95rem; font-weight:800; color:var(--muted); margin-bottom:8px;">${esc(it.prompt)}</div>
+        <div class="cloze-box">${replaced}</div>
+        <div class="bank" id="cBank"></div>
+        <div class="fb" id="cFb"></div>
+        <div style="margin-top:12px; text-align:right;">
+          <button class="btn btn-yellow" id="cNext" style="display:none;">Mở rương tiếp →</button>
+        </div>
+      `;
+
+      const slot = document.getElementById("cSlot");
+      const chestIco = document.getElementById("chestIco");
+      const bank = document.getElementById("cBank");
+      const fb = document.getElementById("cFb");
+      const nextBtn = document.getElementById("cNext");
+      let firstTry = true;
+      let solved = false;
+
+      chips.forEach(w => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = w;
+        chip.addEventListener("click", () => {
+          if (solved) return;
+          slot.textContent = w;
+          if (w === it.blank) {
+            sfxOk();
+            solved = true;
+            if (firstTry) cOk++;
+            addStars(firstTry ? 8 : 4);
+            chestIco.textContent = "💎";
+            slot.className = "slot ok";
+            fb.className = "fb show ok";
+            fb.textContent = `Rương đã mở! Đúng từ khóa “${it.blank}” rồi!`;
+            say("Tách! Mở rương thành công, sáng lấp lánh luôn!");
+            bank.querySelectorAll("button").forEach(b => b.disabled = true);
+            nextBtn.style.display = "inline-flex";
+          } else {
+            sfxErr();
+            firstTry = false;
+            slot.className = "slot err";
+            fb.className = "fb show err";
+            fb.textContent = "Chìa khóa này chưa vừa ổ khóa rồi, thử từ khác nhé!";
+            chip.disabled = true;
+            chip.style.opacity = "0.4";
+          }
+        });
+        bank.appendChild(chip);
+      });
+      nextBtn.addEventListener("click", () => { cIndex++; renderCloze(); });
+    }
+
+    // 4. CẦU VỒNG KẾT NỐI (MATCH)
+    function setupMatch() {
+      matchItems = shuffle(filtered).slice(0, Math.min(4, filtered.length));
+      mLeftSel = null; mRightSel = null; mDone = 0; mMoves = 0;
+    }
+
+    function renderMatch() {
+      if (mDone === matchItems.length && matchItems.length > 0) {
+        celebrate();
+        say("Cầu vồng nối xong rồi! Bạn ghép cặp nhanh như chớp!");
+        gamePanel.innerHTML = `
+          <div class="done-box">
+            <div class="big-ico">🌈</div>
+            <h2>Cầu vồng hoàn thành!</h2>
+            <p>Bạn nối đúng <strong>${matchItems.length}</strong> cặp chỉ trong <strong>${mMoves}</strong> lượt thử.</p>
+            <button class="btn btn-green" id="mAgain">Xây cầu vồng mới</button>
+          </div>
+        `;
+        document.getElementById("mAgain").addEventListener("click", () => { setupMatch(); renderMatch(); });
+        return;
+      }
+
+      const leftList = matchItems.map((it, idx) => ({ idx, text: it.prompt, lesson: it.lesson }));
+      const rightList = shuffle(matchItems.map((it, idx) => ({ idx, text: it.answer })));
+
+      gamePanel.innerHTML = `
+        <div class="top-meta">
+          <div style="font-size:0.92rem; font-weight:800; color:var(--muted);">Chạm 1 ô bên trái + 1 ô bên phải cho khớp! (${mDone}/${matchItems.length})</div>
+          <button class="btn btn-soft" id="mShuffle" type="button">Đổi bộ mới</button>
+        </div>
+        <div class="match-grid">
+          <div class="match-col" id="mLeft"><h3>❓ Câu hỏi</h3></div>
+          <div class="match-col" id="mRight"><h3>💡 Bí kíp đúng</h3></div>
+        </div>
+      `;
+
+      const lc = document.getElementById("mLeft");
+      const rc = document.getElementById("mRight");
+      document.getElementById("mShuffle").addEventListener("click", () => { setupMatch(); renderMatch(); });
+
+      function tryMatch() {
+        if (!mLeftSel || !mRightSel) return;
+        mMoves++;
+        if (mLeftSel.dataset.idx === mRightSel.dataset.idx) {
+          sfxOk();
+          mLeftSel.className = "m-card matched";
+          mRightSel.className = "m-card matched";
+          mLeftSel.disabled = true;
+          mRightSel.disabled = true;
+          mDone++; addStars(6);
+          say("Bụp! Một mảnh cầu vồng vừa sáng lên! +6 sao ⭐");
+          mLeftSel = null; mRightSel = null;
+          if (mDone === matchItems.length) setTimeout(renderMatch, 480);
+        } else {
+          sfxErr();
+          const a = mLeftSel, b = mRightSel;
+          a.classList.add("wrong"); b.classList.add("wrong");
+          mLeftSel = null; mRightSel = null;
+          say("Ôi hai mảnh này chưa khớp nhau, thử ghép lại nhé!");
+          setTimeout(() => { a.classList.remove("wrong", "selected"); b.classList.remove("wrong", "selected"); }, 420);
+        }
+      }
+
+      leftList.forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "m-card";
+        b.dataset.idx = o.idx;
+        b.innerHTML = `<span class="badge" style="margin-bottom:4px;">Trạm ${String(o.lesson).padStart(2, "0")}</span><br>${esc(o.text)}`;
+        b.addEventListener("click", () => {
+          if (b.classList.contains("matched")) return;
+          sfxFlip();
+          lc.querySelectorAll(".m-card").forEach(x => x.classList.remove("selected"));
+          b.classList.add("selected");
+          mLeftSel = b;
+          tryMatch();
+        });
+        lc.appendChild(b);
+      });
+
+      rightList.forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "m-card";
+        b.dataset.idx = o.idx;
+        b.textContent = o.text;
+        b.addEventListener("click", () => {
+          if (b.classList.contains("matched")) return;
+          sfxFlip();
+          rc.querySelectorAll(".m-card").forEach(x => x.classList.remove("selected"));
+          b.classList.add("selected");
+          mRightSel = b;
+          tryMatch();
+        });
+        rc.appendChild(b);
+      });
+    }
+
+    // Events
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        sfxFlip();
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentMode = tab.dataset.mode;
+        render();
+      });
+    });
+
+    lessonSelect.addEventListener("change", () => applyFilter(true));
+    typeSelect.addEventListener("change", () => applyFilter(true));
+    document.getElementById("btnShuffle").addEventListener("click", () => { sfxFlip(); applyFilter(true); });
+
+    // Start
+    applyFilter(true);
+  </script>
+</body>
+</html>
